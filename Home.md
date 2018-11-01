@@ -1,15 +1,15 @@
-
 ## 临时任务 ##
 ### 1）docker运行jar###
 **1.把jar包上传到服务器确定目录下**
+
 **2.第一个编写dockerfile文件**
 
-简单格式：
-第一行：from 使用哪个镜像
-第二行：作者签名
-第三行：简化 jar 的名字路径 （#：表示注释掉）
-第四行：执行 java -jar 命令 （CMD：在启动容器时才执行此行。RUN：构建镜像时就执行此行）
-第五行：设置对外端口为 8080
+	简单格式：
+	第一行：from 使用哪个镜像
+	第二行：作者签名
+	第三行：简化 jar 的名字路径 （#：表示注释掉）
+	第四行：执行 java -jar 命令 （CMD：在启动容器时才执行此行。RUN：构建镜像时就执行此行）
+	第五行：设置对外端口为 8080
 
 	简单示例：
 	FROM openjdk:8-jre-alpine
@@ -18,7 +18,8 @@
 	CMD java -jar /app.jar
 	EXPOSE 8080
 
-**3.通过dockerfile 文件生成本工程的镜像：docker build -t aligenie . **
+**3.通过dockerfile 文件生成本工程的镜像：docker build -t aligenie .**
+
 此行命令最后有一个点，表示使用当前上下文中的 dockerfile 文件（上图中当前路径下绿色的那个dockerfile） 。
 docker images 查看已有镜像  ，docker build -t aligenie .  构建镜像，-t ：给镜像取名为 aligenie 
 
@@ -57,6 +58,7 @@ docker images 查看已有镜像  ，docker build -t aligenie .  构建镜像，
 	hello-world         latest              4ab4c602aa5e        7 weeks ago         1.84kB
 
 **4.通过镜像启动容器 docker run -d -p 80:8080 --name aligenie_container aligenie**
+
 docker run -d -p 80:8080 --name aligenie_container aligenie：
     -d 后台运行、
 	最后一个 aligenie 是引用的镜像的名字、
@@ -112,6 +114,7 @@ docker run -d -p 80:8080 --name aligenie_container aligenie：
 	8080/tcp -> 0.0.0.0:80
 
 **5.postman 和浏览器 顺利请求到 aligenie 工程中的接口，说明部署成功**
+
 ![](https://i.imgur.com/1PmuNFr.jpg)
 
 
@@ -159,6 +162,7 @@ docker run -d -p 80:8080 --name aligenie_container aligenie：
 		latest: digest: sha256:6bbea0dd1caeea0ddda47e7d87fef6bbfee6bcd34694ac8761ef0d97ffd7e4ab size: 1159
 
 **4. 访问Docker Hub发布镜像**
+
 ![](https://i.imgur.com/UtCoLBF.jpg)
 **5. Docker 使用发布的镜像**
 
